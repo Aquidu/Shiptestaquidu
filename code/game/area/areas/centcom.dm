@@ -43,14 +43,14 @@
 /area/centcom/commandoffices/ngr
 	name = "2nd Battlegroup High Command"
 
+/area/centcom/commandoffices/hardliners
+	name = "Hardliners Council of Captains"
+
 /area/centcom/commandoffices/cybersun
 	name = "Cybersun Corporate Headquarters"
 
 /area/centcom/commandoffices/inteq
 	name = "Inteq Mothership"
-
-/area/centcom/commandoffices/suns
-	name = "Student-Union Academic Headquarters"
 
 /area/centcom/commandoffices/solgov
 	name = "Solar Confederation DAA"

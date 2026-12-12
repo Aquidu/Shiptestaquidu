@@ -75,7 +75,8 @@
 					/obj/item/reagent_containers/food/drinks/bottle/cream,
 					/obj/item/reagent_containers/condiment/mayonnaise,
 					/obj/item/reagent_containers/condiment/bbqsauce,
-					/obj/item/reagent_containers/condiment/soysauce
+					/obj/item/reagent_containers/condiment/soysauce,
+					/obj/item/reagent_containers/condiment/enzyme
 	)
 	crate_name = "condiments crate"
 	crate_type = /obj/structure/closet/crate/freezer
@@ -180,6 +181,15 @@
 	)
 
 /datum/supply_pack/food/ingredients_basic/honey
+	name = "Honey Crate"
+	desc = "Crate containing five jars of honey."
+	cost = 300
+	contains = list(/obj/item/reagent_containers/condiment/honey,
+					/obj/item/reagent_containers/condiment/honey,
+					/obj/item/reagent_containers/condiment/honey,
+					/obj/item/reagent_containers/condiment/honey,
+					/obj/item/reagent_containers/condiment/honey,
+	)
 
 /datum/supply_pack/food/ingredients_basic/redbeet
 	name = "Redbeet Crate"
@@ -618,6 +628,18 @@
 		/obj/item/food/meat/slab/miras,
 		/obj/item/food/meat/slab/miras,
 		/obj/item/food/meat/slab/miras
+	)
+
+/datum/supply_pack/food/ingredients_basic/miraseggs
+	name = "Miras Eggs Crate"
+	desc = "An assortment of eggs from a small tecetian game animal."
+	cost = 100
+	contains = list(
+		/obj/item/food/mirasegg,
+		/obj/item/food/mirasegg,
+		/obj/item/food/mirasegg,
+		/obj/item/food/mirasegg,
+		/obj/item/food/mirasegg
 	)
 
 /datum/supply_pack/food/ingredients_basic/tiris

@@ -67,19 +67,6 @@
 			return /obj/item
 	return null
 
-/**
- * Return the zone or randomly, another valid zone
- *
- * probability controls the chance it chooses the passed in zone, or another random zone
- * defaults to 80
- */
-/proc/ran_zone(zone, probability = 80)
-	if(prob(probability))
-		zone = check_zone(zone)
-	else
-		zone = pick_weight(list(BODY_ZONE_HEAD = 4, BODY_ZONE_CHEST = 64, BODY_ZONE_L_ARM = 8, BODY_ZONE_R_ARM = 8, BODY_ZONE_L_LEG = 8, BODY_ZONE_R_LEG = 8))
-	return zone
-
 ///Would this zone be above the neck
 /proc/above_neck(zone)
 	var/list/zones = list(BODY_ZONE_HEAD, BODY_ZONE_PRECISE_MOUTH, BODY_ZONE_PRECISE_EYES)
@@ -192,6 +179,25 @@
 	return sanitize(.)
 
 #define CLOCK_CULT_SLUR(phrase) sanitize(text2ratvar(phrase))
+
+//muffles speech
+/proc/muffle(phrase)
+	phrase = html_decode(phrase)
+	var/leng = length(phrase)
+	. = ""
+	var/newletter = ""
+	var/rawchar = ""
+	var/static/regex/mmph_exempt = regex(@@[aeiouyAEIOUYmnhfMNHF "'()[\]{}.!?,:;_`~-]@)
+	for(var/i = 1, i <= leng, i += length(rawchar))
+		rawchar = newletter = phrase[i]
+		if(!mmph_exempt.Find(rawchar))
+			if(is_uppercase_character(rawchar))
+				newletter = pick("M","N","H","F")
+			else
+				newletter = pick("m","n","h","f")
+		. += newletter
+
+	return sanitize(.)
 
 ///Adds stuttering to the message passed in
 /proc/stutter(phrase)
@@ -337,8 +343,8 @@
 
 
 	if (a_intent == INTENT_HARM)
-		var/obj/O = pulling
-		if (istype(O) && (O.density || O.drag_slowdown))
+		var/obj/pulled_obj = pulling
+		if (!iscarbon(src) && istype(pulled_obj) && (pulled_obj.density || pulled_obj.drag_slowdown)) // carbons face what they drag while moving instead
 			face_mouse = FALSE
 		else
 			face_mouse = TRUE

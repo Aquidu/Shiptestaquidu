@@ -2,14 +2,12 @@
 	unit_name = "defused landmines"
 	desc = "The Confederated League maintains an active bounty program for the disposal of UXO. Make the frontier a safer place today!"
 	cost = 750
-	elasticity_coeff = 0.1
 	export_types = list(/obj/item/mine/pressure/explosive)
 
 /datum/export/claymore
 	unit_name = "defused claymores"
 	desc = "The Confederated League maintains an active bounty program for the disposal of UXO. Make the frontier a safer place today!"
 	cost = 1250
-	elasticity_coeff = 0.1
 	export_types = list(/obj/item/mine/directional/claymore)
 
 // Circuit boards, spare parts, etc.
@@ -68,6 +66,12 @@
 	desc = "You find it? We want it."
 	unit_name = "miscellaneous computer part"
 	export_types = list(/obj/item/computer_hardware)
+
+/datum/export/gpu
+	cost = 500
+	desc = "High performance graphics cards are a rarity out here. We'll pay a premium for any you can get your hands on."
+	unit_name = "GPU"
+	export_types = list(/obj/item/gpu)
 
 /* if only
 /datum/export/stack/cable

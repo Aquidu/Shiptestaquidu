@@ -388,6 +388,27 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /obj/item/clothing/mask/cigarette/rollie/mindbreaker
 	list_reagents = list(/datum/reagent/toxin/mindbreaker = 35, /datum/reagent/drug/retukemi = 15)
 
+/obj/item/clothing/mask/cigarette/rollie/anomalous
+	list_reagents = list(/datum/reagent/drug/retukemi = 15)
+
+/obj/item/clothing/mask/cigarette/rollie/anomalous/Initialize()
+	// add a random anomaly chem!
+	list_reagents[pick(
+		/datum/reagent/drug/space_drugs, // fake
+		/datum/reagent/heartbeat,
+		/datum/reagent/transfusion,
+		/datum/reagent/phantom,
+		/datum/reagent/toxin/acid/melter,
+		/datum/reagent/jumper,
+		/datum/reagent/fairydust,
+		/datum/reagent/truesight,
+		/datum/reagent/gravitum,
+		/datum/reagent/medicine/strange_reagent,
+		/datum/reagent/teslium,
+		/datum/reagent/liquid_dark_matter,
+		/datum/reagent/clf3)] = rand(5,10)
+	. = ..()
+
 /obj/item/clothing/mask/cigarette/candy
 	name = "Little Timmy's candy cigarette"
 	desc = "For all ages*! Doesn't contain any amount of nicotine. Health and safety risks can be read on the tip of the cigarette."
@@ -494,7 +515,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 		if(ismob(loc))
 			var/mob/living/M = loc
 			to_chat(M, span_notice("Your [name] goes out."))
-			lit = 0
+			lit = FALSE
 			icon_state = icon_off
 			item_state = icon_off
 			M.update_inv_wear_mask()
@@ -537,7 +558,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	var/turf/location = get_turf(user)
 	if(lit)
 		user.visible_message(span_notice("[user] puts out [src]."), span_notice("You put out [src]."))
-		lit = 0
+		lit = FALSE
 		icon_state = icon_off
 		item_state = icon_off
 		STOP_PROCESSING(SSobj, src)
@@ -582,7 +603,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	light_power = 0.6
 	light_color = LIGHT_COLOR_FIRE
 	light_on = FALSE
-	var/lit = 0
+	var/lit = FALSE
 	var/fancy = TRUE
 	var/overlay_state
 	var/overlay_list = list(
@@ -746,7 +767,6 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	if(get_temperature())
 		. = span_notice("After some fiddling, [user] manages to light [A] with [src].")
 
-
 /obj/item/lighter/slime
 	name = "slime zippo"
 	desc = "A specialty zippo made from slimes and industry. Has a much hotter flame than normal."
@@ -769,15 +789,16 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 /obj/item/lighter/liz
 	name = "small blaze"
 	desc = "A little flame of your own, currently located dangerously in your mouth."
+	w_class = WEIGHT_CLASS_NORMAL
 	icon_state = "fire"
 	item_state = "fire"
 	overlay_state = "fire"
 	grind_results = null
 	lefthand_file = null
 	righthand_file = null
-	item_flags = DROPDEL
-	w_class = WEIGHT_CLASS_HUGE
-	force = 0                       //if you want to attack someone with that fire you gotta spit it out first
+	item_flags = DROPDEL | ABSTRACT | NOBLUDGEON
+	slot_flags = null
+	force = 0
 	throwforce = 0
 	throw_range = 0
 	throw_speed = 0
